@@ -61,17 +61,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#ifdef SERIALSHELL_AMIUPDATE
-#include "amiupdate.h"
-#endif
-
 /* AmigaOS version string — visible via the 'Version' command.
  * SERIALSHELL_DATE is supplied by the Makefile (`date +%d.%m.%Y`) so the
  * $VER cookie always carries the actual build date in the DD.MM.YYYY format
  * the Amiga `Version` command expects. __DATE__ is kept as a fallback for
  * ad-hoc compiles without the Makefile — format will differ but builds
  * still succeed. */
-#define SERIALSHELL_VERSION "1.3"
+#ifndef SERIALSHELL_VERSION
+#define SERIALSHELL_VERSION "1.17"
+#endif
 #ifndef SERIALSHELL_DATE
 #define SERIALSHELL_DATE __DATE__
 #endif
@@ -628,10 +626,6 @@ int main(int argc, char **argv)
 
     (void)argc; (void)argv;
 
-#ifdef SERIALSHELL_AMIUPDATE
-    SetAmiUpdateENVVariable("SerialShell");
-#endif
-
     IDOS->Printf("SerialShell " SERIALSHELL_VERSION
                  " (" SERIALSHELL_DATE ")"
                  ": Starting TCP listener on port %ld\n",
@@ -671,8 +665,8 @@ int main(int argc, char **argv)
     }
 
     IDOS->Printf("SerialShell: Listening on port %ld (CTRL-C to stop,"
-                 " up to %d concurrent clients)\n",
-                 (long)LISTEN_PORT, MAX_CHILDREN);
+                 " up to %ld concurrent clients)\n",
+                 (long)LISTEN_PORT, (long)MAX_CHILDREN);
 
     /* Accept loop — spawn a fresh handler process for each accepted
      * connection. WaitSelect() lets us block on both the listen socket
@@ -719,8 +713,8 @@ int main(int argc, char **argv)
         IExec->Permit();
 
         if (busy) {
-            IDOS->Printf("SerialShell: at capacity (%d), rejecting\n",
-                         MAX_CHILDREN);
+            IDOS->Printf("SerialShell: at capacity (%ld), rejecting\n",
+                         (long)MAX_CHILDREN);
             ISocket->send(client_sock, (APTR)BUSY_MSG,
                           strlen(BUSY_MSG), 0);
             ISocket->CloseSocket(client_sock);
@@ -806,8 +800,8 @@ int main(int argc, char **argv)
         IDOS->Delay(50);  /* 1s */
     }
     if (in_flight_children > 0) {
-        IDOS->Printf("SerialShell: exiting with %d handler(s) still running\n",
-                     in_flight_children);
+        IDOS->Printf("SerialShell: exiting with %ld handler(s) still running\n",
+                     (long)in_flight_children);
     }
     return 0;
 }

@@ -1,0 +1,3 @@
+# Files that are used on AmigaOS keep their line endings on every system
+amiga/dist/AutoInstall text eol=lf
+*.readme text eol=lf
