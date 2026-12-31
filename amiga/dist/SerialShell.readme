@@ -55,26 +55,22 @@ For QEMU:
 INSTALLATION
 ------------
 
-Manual installation:
+Double-click Install_SerialShell and follow the pages. The program goes to
+C:, and this readme to SYS:Documentation/SerialShell. You can choose that
+SerialShell starts together with your Amiga. If your S:User-Startup starts
+it already, the installer leaves that line as it is.
 
-  1. Copy the SerialShell binary to SYS:C/:
-       Copy SerialShell SYS:C/SerialShell
+To start it yourself, enter this in a Shell:
 
-  2. Add to S:User-Startup for automatic start at boot:
-       Run <>CON:0/0/640/200/SerialShell/AUTO/CLOSE C:SerialShell
+  Run <>CON:0/0/640/200/SerialShell/AUTO/CLOSE C:SerialShell
 
-  3. Or start manually from a shell:
-       Run <>CON:0/0/640/200/SerialShell/AUTO/CLOSE C:SerialShell
+AUTO means that the window only opens when SerialShell writes something.
+CLOSE gives it a close gadget.
 
-  4. Verify installation:
-       Version C:SerialShell
+To copy the files yourself, press "Unpack..." in the installer. The text
+"Manual installation.txt" then explains where each file belongs.
 
-The AUTO flag means the console window only opens when SerialShell
-produces output.  CLOSE adds a close gadget to the window.
-
-AmiUpdate:
-  If installed via AmiUpdate, the AutoInstall script handles
-  copying the binary to SYS:C/ automatically.
+To remove it, double-click the Uninstall icon in its drawer.
 
 
 SECURITY
@@ -301,6 +297,8 @@ Version 1.17 (30 December 2026)
   - The start message shows the right number of clients (8, not 0)
   - New section SECURITY in this readme
   - The minor version number is now the number of commits in the source
+  - Created a new Alpaca release. Alpaca makes installers for AmigaOS 4: one
+    file with everything in it
 
 Version 1.3 (24 April 2026)
   - Spawn-per-connection handler model: each accepted connection is
